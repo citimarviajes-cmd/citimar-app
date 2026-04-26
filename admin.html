@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Citimar Travel</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.admin-shell{min-height:100dvh;background:var(--bg);padding:22px}
+.admin-grid{display:grid;grid-template-columns:390px 1fr;gap:16px;max-width:1250px;margin:0 auto}
+@media(max-width:900px){.admin-grid{grid-template-columns:1fr}}
+.admin-form label{display:block;margin:10px 0 5px;font-weight:850}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%}
+.small{font-size:12px;color:var(--muted)}
+.result-link{word-break:break-all;font-weight:900;color:var(--primary)}
+html,
+body{
+  height:auto !important;
+  min-height:100%;
+  overflow-y:auto !important;
+}
+
+.admin-shell{
+  min-height:100vh;
+  overflow-y:auto;
+}
+</style>
+</head>
+<body>
+<main class="admin-shell">
+  <div class="section-title">
+    <h2>Panel Admin Citimar</h2>
+    <span class="muted">Modelo por link personalizado</span>
+  </div>
+
+  <div class="admin-grid">
+    <section class="card admin-form">
+      <h3>Crear viaje</h3>
+      <p class="small">Este panel genera un ID y guarda el viaje en <b>trips/{id}</b>. El cliente solo abre el link.</p>
+
+      <label>ID del viaje</label>
+      <div class="actions">
+        <input id="tripId" placeholder="ABC123">
+        <button class="secondary" id="newIdBtn" type="button">Generar</button>
+      </div>
+
+      <label>Nombre cliente</label>
+      <input id="clientName" value="Cliente Citimar">
+
+      <label>Origen</label>
+      <input id="origin" value="Ciudad de México">
+
+      <label>Destino</label>
+      <input id="destination" value="Cancún">
+
+      <label>Fecha inicio</label>
+      <input id="startDate" type="date">
+
+      <label>Fecha regreso</label>
+      <input id="endDate" type="date">
+
+      <label>Estado</label>
+      <input id="status" value="Compra confirmada">
+
+      <label>Tipo de traslado</label>
+      <select id="transportType">
+        <option value="aereo">Aéreo</option>
+        <option value="terrestre">Terrestre</option>
+      </select>
+
+      <label>Hotel</label>
+      <input id="hotelName" placeholder="Nombre del hotel">
+
+      <label>Vuelo ida</label>
+      <input id="flightNumber" placeholder="AM000">
+
+      <label>Aerolínea</label>
+      <input id="airline" placeholder="Aeroméxico">
+
+      <label>Ruta vuelo</label>
+      <div class="actions">
+        <input id="flightFrom" placeholder="MEX">
+        <input id="flightTo" placeholder="CUN">
+      </div>
+
+      <label>Fecha y hora vuelo</label>
+      <div class="actions">
+        <input id="flightDate" type="date">
+        <input id="flightTime" placeholder="08:00">
+      </div>
+
+      <label>Link estado del vuelo</label>
+      <input id="statusUrl" placeholder="https://...">
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>Vuelo regreso</h3>
+      
+      <label>Vuelo regreso</label>
+      <input id="returnFlightNumber" placeholder="AM456">
+      
+      <label>Aerolínea regreso</label>
+      <input id="returnAirline" placeholder="Aeroméxico">
+      
+      <label>Ruta regreso</label>
+      <div class="actions">
+        <input id="returnFrom" placeholder="CUN">
+        <input id="returnTo" placeholder="MEX">
+      </div>
+
+<label>Fecha y hora regreso</label>
+<div class="actions">
+  <input id="returnDate" type="date">
+  <input id="returnTime" placeholder="18:00">
+</div>
+
+<label>Link estado vuelo regreso</label>
+<input id="returnStatusUrl" placeholder="https://...">
+
+      <label>Internacional</label>
+      <select id="international">
+        <option value="false">No</option>
+        <option value="true">Sí</option>
+      </select>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+
+<h3>Documentos</h3>
+
+<label>PDF vuelos</label>
+<input type="file" id="docFlightsFile" accept="application/pdf">
+
+<label>Estado vuelos</label>
+<select id="docFlightsStatus">
+  <option value="Pendiente">Pendiente</option>
+  <option value="Disponible">Disponible</option>
+</select>
+
+<label>PDF hospedaje</label>
+<input type="file" id="docFlightsFile" accept="application/pdf">
+
+<label>Estado hospedaje</label>
+<select id="docHotelStatus">
+  <option value="Pendiente">Pendiente</option>
+  <option value="Disponible">Disponible</option>
+</select>
+
+<label>PDF traslados</label>
+<input type="file" id="docFlightsFile" accept="application/pdf">
+
+<label>Estado traslados</label>
+<select id="docTransfersStatus">
+  <option value="Pendiente">Pendiente</option>
+  <option value="Disponible">Disponible</option>
+</select>
+
+<label>PDF tours</label>
+<input type="file" id="docFlightsFile" accept="application/pdf">
+
+<label>Estado tours</label>
+<select id="docToursStatus">
+  <option value="Pendiente">Pendiente</option>
+  <option value="Disponible">Disponible</option>
+</select>
+
+      <button class="primary" id="saveBtn" style="margin-top:14px">Guardar viaje y generar link</button>
+      <button class="secondary" id="previewBtn" style="margin-top:8px">Vista previa sin guardar</button>
+    </section>
+
+    <section class="card">
+      <h3>Resultado</h3>
+      <p class="muted">Comparte este link por WhatsApp al cliente.</p>
+      <p id="clientLink" class="result-link">—</p>
+      <div class="actions">
+        <button class="primary" id="copyLinkBtn">Copiar link</button>
+        <button class="secondary" id="openLinkBtn">Abrir link</button>
+      </div>
+      <h3 style="margin-top:20px">JSON del viaje</h3>
+      <textarea id="output" style="min-height:420px"></textarea>
+    </section>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
